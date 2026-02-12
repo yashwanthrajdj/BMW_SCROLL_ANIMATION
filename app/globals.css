@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+@theme {
+  /* BMW M4 Competition — Portimao Blue */
+  --color-bmw-black: #06060c;
+  --color-bmw-blue: #0051A3;
+  --color-bright-blue: #1A73D4;
+  --color-ice-blue: #5BA0E5;
+  --color-m-blue: #003D7A;
+  --color-carbon-dark: #0c0c14;
+  --color-steel: #8a8a9a;
+  --color-warm-white: #e8eaf0;
+
+  /* Fonts */
+  --font-orbitron: var(--font-orbitron);
+  --font-rajdhani: var(--font-rajdhani);
+
+  /* Animations */
+  --animate-pulse-blue: pulse-blue 2s ease-in-out infinite;
+  --animate-scan-line: scan-line 4s linear infinite;
+  --animate-flicker: flicker 4s ease-in-out infinite;
+  --animate-border-glow: border-glow 3s ease-in-out infinite;
+  --animate-rotate-slow: rotate-slow 20s linear infinite;
+  --animate-shimmer: shimmer 3s ease-in-out infinite;
+}
+
+/* ═══════ Keyframes ═══════ */
+@keyframes pulse-blue {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes flicker {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  48% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+
+  52% {
+    opacity: 1;
+  }
+
+  53% {
+    opacity: 0.85;
+  }
+
+  55% {
+    opacity: 1;
+  }
+}
+
+@keyframes border-glow {
+
+  0%,
+  100% {
+    border-color: rgba(0, 81, 163, 0.15);
+  }
+
+  50% {
+    border-color: rgba(0, 81, 163, 0.5);
+  }
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes grain {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(-2%, -3%);
+  }
+
+  20% {
+    transform: translate(3%, 2%);
+  }
+
+  30% {
+    transform: translate(-1%, 4%);
+  }
+
+  40% {
+    transform: translate(4%, -1%);
+  }
+
+  50% {
+    transform: translate(-3%, 3%);
+  }
+
+  60% {
+    transform: translate(2%, -4%);
+  }
+
+  70% {
+    transform: translate(-4%, 1%);
+  }
+
+  80% {
+    transform: translate(1%, -2%);
+  }
+
+  90% {
+    transform: translate(3%, 4%);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ═══════ Global Styles ═══════ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0f;
+  color: #e8eaf0;
+  font-family: var(--font-rajdhani), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(0, 81, 163, 0.4);
+  color: #ffffff;
+}
+
+/* ═══════ Custom Scrollbar ═══════ */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0051A3, #003D7A);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #1A73D4, #0051A3);
+}
+
+/* ═══════ Typography Utilities ═══════ */
+.text-gradient-blue {
+  background: linear-gradient(135deg, #003D7A 0%, #0051A3 30%, #1A73D4 50%, #0051A3 70%, #003D7A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-shimmer {
+  background: linear-gradient(90deg,
+      rgba(0, 81, 163, 0.6) 0%,
+      rgba(26, 115, 212, 1) 25%,
+      rgba(0, 81, 163, 0.6) 50%,
+      rgba(26, 115, 212, 1) 75%,
+      rgba(0, 81, 163, 0.6) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* M Tri-Color accent */
+.m-stripe {
+  background: linear-gradient(90deg, #003D7A 33%, #E2001A 33% 66%, #1A73D4 66%);
+}
+
+/* ═══════ Glass Morphism ═══════ */
+.glass {
+  background: rgba(6, 6, 12, 0.8);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(12, 12, 20, 0.7) 0%, rgba(6, 6, 12, 0.4) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 81, 163, 0.1);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 81, 163, 0.35);
+  background: linear-gradient(135deg, rgba(12, 12, 20, 0.9) 0%, rgba(6, 10, 20, 0.5) 100%);
+  box-shadow:
+    0 0 40px rgba(0, 81, 163, 0.05),
+    inset 0 1px 0 rgba(0, 81, 163, 0.1);
+}
+
+/* ═══════ HUD Decorations ═══════ */
+.hud-corner {
+  position: relative;
+}
+
+.hud-corner::before,
+.hud-corner::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  transition: all 0.4s ease;
+}
+
+.hud-corner::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid rgba(0, 81, 163, 0.4);
+  border-left: 1px solid rgba(0, 81, 163, 0.4);
+}
+
+.hud-corner::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid rgba(0, 81, 163, 0.4);
+  border-right: 1px solid rgba(0, 81, 163, 0.4);
+}
+
+.hud-corner:hover::before,
+.hud-corner:hover::after {
+  width: 24px;
+  height: 24px;
+  border-color: rgba(26, 115, 212, 0.7);
+}
+
+/* ═══════ Film Grain Overlay ═══════ */
+.film-grain::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  animation: grain 0.5s steps(1) infinite;
+  z-index: 100;
+  opacity: 0.3;
+}
+
+/* ═══════ Divider Line ═══════ */
+.divider-blue {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 81, 163, 0.25), transparent);
+}
+
+/* ═══════ Loading ═══════ */
+.loading-overlay {
+  background: radial-gradient(ellipse at center, #12121a 0%, #0a0a0f 70%, #000005 100%);
+}
+
+/* ═══════ Glow effects ═══════ */
+.glow-blue {
+  box-shadow:
+    0 0 20px rgba(0, 81, 163, 0.1),
+    0 0 60px rgba(0, 81, 163, 0.05);
+}
+
+.glow-blue-strong {
+  box-shadow:
+    0 0 20px rgba(0, 81, 163, 0.15),
+    0 0 60px rgba(0, 81, 163, 0.1),
+    0 0 100px rgba(0, 81, 163, 0.05);
+}
